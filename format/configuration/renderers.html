@@ -1,0 +1,501 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Renderers - mdBook 中文文档</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Create book from markdown files. Like Gitbook but implemented in Rust">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-3865ffda.css">
+        <link rel="stylesheet" href="../../css/general-4c35105a.css">
+        <link rel="stylesheet" href="../../css/chrome-c0e702bf.css">
+        <link rel="stylesheet" href="../../css/print-ad67d350.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome-799aeb25.css">
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight-56612340.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-e6766d04.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-2434d3ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">mdBook 中文文档</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/tree/master/guide" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/edit/master/guide/src/format/configuration/renderers.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="配置渲染器"><a class="header" href="#配置渲染器">配置渲染器</a></h1>
+<p>渲染器（也称为“后端”）负责生成书籍的输出内容。</p>
+<p>以下是内置的后端：</p>
+<ul>
+<li><a href="#html-%E6%B8%B2%E6%9F%93%E5%99%A8%E9%80%89%E9%A1%B9"><code>html</code></a> — 将书籍渲染为 HTML 格式。
+若 <code>book.toml</code> 中未定义其他 <code>[output]</code> 表，此选项默认启用。</li>
+<li><a href="#markdown-%E6%B8%B2%E6%9F%93%E5%99%A8"><code>markdown</code></a> — 在运行预处理器后，将书籍输出为 Markdown 格式。
+此功能适用于调试预处理器。</li>
+</ul>
+<p>社区已开发了多个后端。
+请参阅<a href="https://github.com/rust-lang/mdBook/wiki/Third-party-plugins">第三方插件</a>维基页面以获取可用后端的列表。</p>
+<p>有关如何创建新后端的信息，请查阅<a href="../../for_developers/backends.html">开发者后端</a>章节。</p>
+<h2 id="输出表"><a class="header" href="#输出表">输出表</a></h2>
+<p>通过在 <code>book.toml</code> 中添加以后端名称命名的 <code>output</code> 表，可以添加后端。
+例如，如果您有一个名为 <code>mdbook-wordcount</code> 的后端，可以通过以下方式包含它：</p>
+<pre><code class="language-toml">[output.wordcount]
+</code></pre>
+<p>通过此表，mdBook 将执行 <code>mdbook-wordcount</code> 后端。</p>
+<p>此表可以包含特定于后端的额外键值对。
+例如，如果我们的示例后端需要一些额外的配置选项：</p>
+<pre><code class="language-toml">[output.wordcount]
+ignores = ["示例章节"]
+</code></pre>
+<p>如果您定义了任何 <code>[output]</code> 表，则默认不会启用 <code>html</code> 后端。
+如果您希望保持 <code>html</code> 后端运行，只需将其包含在 <code>book.toml</code> 文件中。
+例如：</p>
+<pre><code class="language-toml">[book]
+title = "我的超赞书籍"
+
+
+[output.wordcount]
+
+
+[output.html]
+</code></pre>
+<p>如果包含多个 <code>output</code> 表，这将改变输出目录的布局行为。
+如果只有一个后端，则其输出直接放置在 <code>book</code> 目录中（参见 <a href="general.html#%E6%9E%84%E5%BB%BA%E9%80%89%E9%A1%B9"><code>build.build-dir</code></a> 以覆盖此位置）。
+如果有多个后端，则每个后端将被放置在 <code>book</code> 下的单独目录中。
+例如，上述配置将生成 <code>book/html</code> 和 <code>book/wordcount</code> 目录。</p>
+<h3 id="自定义后端命令"><a class="header" href="#自定义后端命令">自定义后端命令</a></h3>
+<p>默认情况下，当您在 <code>book.toml</code> 文件中添加 <code>[output.foo]</code> 表时，
+<code>mdbook</code> 会尝试调用 <code>mdbook-foo</code> 可执行文件。
+如果您想使用不同的程序名称或传入命令行参数，
+可以通过添加 <code>command</code> 字段来覆盖此行为。</p>
+<pre><code class="language-toml">[output.random]
+command = "python random.py"
+</code></pre>
+<h3 id="可选后端"><a class="header" href="#可选后端">可选后端</a></h3>
+<p>如果您启用了未安装的后端，默认行为是抛出错误。
+可以通过将后端标记为可选来更改此行为：</p>
+<pre><code class="language-toml">[output.wordcount]
+optional = true
+</code></pre>
+<p>这将把错误降级为警告。</p>
+<h2 id="html-渲染器选项"><a class="header" href="#html-渲染器选项">HTML 渲染器选项</a></h2>
+<p>HTML 渲染器具有多种选项，详细如下。
+这些选项应在 <code>book.toml</code> 文件的 <code>[output.html]</code> 表中指定。</p>
+<pre><code class="language-toml"># 包含所有输出选项的示例 book.toml 文件。
+[book]
+title = "示例书籍"
+authors = ["张三", "李四"]
+description = "本示例书籍涵盖各种示例。"
+
+
+[output.html]
+theme = "my-theme"
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+mathjax-support = false
+copy-fonts = true
+additional-css = ["custom.css", "custom2.css"]
+additional-js = ["custom.js"]
+no-section-label = false
+git-repository-url = "https://github.com/rust-lang/mdBook"
+git-repository-icon = "fa-github"
+edit-url-template = "https://github.com/rust-lang/mdBook/edit/master/guide/{path}"
+site-url = "/example-book/"
+cname = "myproject.rs"
+input-404 = "not-found.md"
+</code></pre>
+<p>可用的配置选项如下：</p>
+<ul>
+<li>
+<p><strong>theme:</strong> mdBook 附带了一个默认主题及其所有必需资源文件。
+但如果设置了此选项，mdBook 将选择性地用指定文件夹中的文件覆盖主题文件。</p>
+</li>
+<li>
+<p><strong>default-theme:</strong> 默认选择的主题配色方案，用于以下是用户提供文本的中文翻译：</p>
+</li>
+<li>
+<p><strong>主题切换下拉菜单</strong>：默认为 <code>light</code>（浅色主题）。</p>
+</li>
+<li>
+<p><strong>preferred-dark-theme</strong>：默认的深色主题。若浏览器通过 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"><code>prefers-color-scheme</code></a> CSS 媒体查询请求站点深色版本时，将使用此主题。默认为 <code>navy</code>（海军蓝）。</p>
+</li>
+<li>
+<p><strong>smart-punctuation</strong>：将直引号转换为弯引号、<code>...</code> 转换为 <code>…</code>、<code>--</code> 转换为短破折号、<code>---</code> 转换为长破折号。详见<a href="../markdown.html#smart-punctuation">智能标点</a>。默认为 <code>false</code>。</p>
+</li>
+<li>
+<p><strong>curly-quotes</strong>：<code>smart-punctuation</code> 的已弃用别名。</p>
+</li>
+<li>
+<p><strong>mathjax-support</strong>：添加 <a href="../mathjax.html">MathJax</a> 支持。默认为 <code>false</code>。</p>
+</li>
+<li>
+<p><strong>copy-fonts</strong>：（<strong>已弃用</strong>）若设为 <code>true</code>（默认值），mdBook 会使用其内置字体（这些字体会被复制到输出目录）；若设为 <code>false</code>，则不使用内置字体。此选项已弃用。如需自定义字体，请创建 <code>theme/fonts/fonts.css</code> 文件并将字体存放于 <code>theme/fonts/</code> 目录。</p>
+</li>
+<li>
+<p><strong>google-analytics</strong>：此字段已弃用，将在未来版本中移除。请改用 <code>theme/head.hbs</code> 文件添加相应的 Google Analytics 代码。</p>
+</li>
+<li>
+<p><strong>additional-css</strong>：若需在不覆盖整体样式的情况下微调书籍外观，可指定一组在默认样式之后加载的样式表，以实现精准样式调整。</p>
+</li>
+<li>
+<p><strong>additional-js</strong>：若需在不移除现有功能的前提下为书籍添加新行为，可指定一组与默认脚本同时加载的 JavaScript 文件。</p>
+</li>
+<li>
+<p><strong>no-section-label</strong>：mdBook 默认在目录栏中添加数字章节标签（例如“1.”、“2.1”）。将此选项设为 <code>true</code> 可禁用这些标签。默认为 <code>false</code>。</p>
+</li>
+<li>
+<p><strong>git-repository-url</strong>：书籍的 Git 仓库地址。若提供此值，书籍菜单栏将输出图标链接。</p>
+</li>
+<li>
+<p><strong>git-repository-icon</strong>：Git 仓库链接使用的 FontAwesome 图标类。默认为 <code>fa-github</code>（显示为 <i class="fa fa-github"></i>）。若非使用 GitHub，可考虑选用 <code>fa-code-fork</code>（显示为 <i class="fa fa-code-fork"></i>）。</p>
+</li>
+<li>
+<p><strong>edit-url-template</strong>：编辑 URL 模板。提供此值时，会显示“建议编辑”按钮（图标为 <i class="fa fa-edit"></i>）用于直接跳转至当前页面的编辑界面。例如：GitHub 项目可设置为 <code>https://github.com/&lt;所有者&gt;/&lt;仓库&gt;/edit/&lt;分支&gt;/{path}</code>；Bitbucket 项目可设置为 <code>https://bitbucket.org/&lt;所有者&gt;/&lt;仓库&gt;/src/&lt;分支&gt;/{path}?mode=edit</code>。其中 <code>{path}</code> 会被替换为仓库中文件的完整路径。</p>
+</li>
+<li>
+<p><strong>input-404</strong>：用于缺失文件的 Markdown 文件名。对应输出文件的名称相同，但扩展名会替换为 <code>html</code>。默认为 <code>404.md</code>。</p>
+</li>
+<li>
+<p><strong>site-url</strong>：书籍部署的网址。此配置可确保 404 文件中的导航链接及脚本/CSS 导入在访问子目录时仍能正常工作。默认为 <code>/</code>。若设置了 <code>site-url</code>，请确保资源使用文档相对链接（即不以 <code>/</code> 开头）。</p>
+</li>
+<li>
+<p><strong>cname</strong>：书籍部署的 DNS 子域名或顶级域名。此字符串将写入站点根目录的 CNAME 文件中（符合 GitHub Pages 要求，参见<a href="https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site"><em>为 GitHub Pages 站点管理自定义域名</em></a>）。</p>
+</li>
+<li>
+<p><strong>hash-files</strong>：在静态资源文件名中包含文件内容的加密“指纹”。若文件内容变更，文件名也会随之改变（例如 <code>css/chrome.css</code> 可能变为 <code>css/chrome-9b8f428e.css</code>）。章节 HTML 文件不会重命名。静态 CSS 和 JS 文件可通过 <code>{{ resource "filename" }}</code> 指令相互引用。</p>
+</li>
+</ul>
+<p><a href="https://docs.github.com/en/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site">custom domain</a>: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site默认值为 <code>false</code>（在未来的版本中可能会改为 <code>true</code>）。</p>
+<h3 id="outputhtmlprint"><a class="header" href="#outputhtmlprint"><code>[output.html.print]</code></a></h3>
+<p><code>[output.html.print]</code> 表提供了控制打印输出的选项。
+默认情况下，mdBook 会在书籍右上角显示一个打印图标（样式为 <i class="fa fa-print"></i>），点击可将整本书打印为单页。</p>
+<pre><code class="language-toml">[output.html.print]
+enable = true    # 是否启用打印支持
+page-break = true # 是否在每章后插入分页符
+</code></pre>
+<ul>
+<li><strong>enable:</strong> 启用打印支持。设为 <code>false</code> 时将不渲染任何打印相关元素。默认值为 <code>true</code>。</li>
+<li><strong>page-break:</strong> 在章节间插入分页符。默认值为 <code>true</code>。</li>
+</ul>
+<h3 id="outputhtmlfold"><a class="header" href="#outputhtmlfold"><code>[output.html.fold]</code></a></h3>
+<p><code>[output.html.fold]</code> 表用于控制导航侧边栏中章节列表的折叠选项。</p>
+<pre><code class="language-toml">[output.html.fold]
+enable = false    # 是否启用章节折叠功能
+level = 0         # 开始折叠的层级深度
+</code></pre>
+<ul>
+<li><strong>enable:</strong> 启用章节折叠功能。关闭时所有折叠区域均保持展开状态。默认值为 <code>false</code>。</li>
+<li><strong>level:</strong> 数值越大，展开的折叠区域越多。值为 0 时所有折叠区域关闭。默认值为 <code>0</code>。</li>
+</ul>
+<h3 id="outputhtmlplayground"><a class="header" href="#outputhtmlplayground"><code>[output.html.playground]</code></a></h3>
+<p><code>[output.html.playground]</code> 表用于控制 Rust 示例代码块及其与 <a href="https://play.rust-lang.org/">Rust Playground</a> 的集成选项。</p>
+<pre><code class="language-toml">[output.html.playground]
+editable = false         # 是否允许编辑源代码
+copyable = true          # 是否显示代码片段复制按钮
+copy-js = true           # 是否包含代码编辑器的 JavaScript 文件
+line-numbers = false     # 是否在可编辑代码区显示行号
+runnable = true          # 是否显示 Rust 代码运行按钮
+</code></pre>
+<ul>
+<li><strong>editable:</strong> 允许编辑源代码。默认值为 <code>false</code>。</li>
+<li><strong>copyable:</strong> 在代码片段上显示复制按钮。默认值为 <code>true</code>。</li>
+<li><strong>copy-js:</strong> 将编辑器的 JavaScript 文件复制到输出目录。默认值为 <code>true</code>。</li>
+<li><strong>line-numbers:</strong> 在可编辑代码区域显示行号。需要同时启用 <code>editable</code> 和 <code>copy-js</code>。默认值为 <code>false</code>。</li>
+<li><strong>runnable:</strong> 显示 Rust 代码片段的运行按钮。设为 <code>false</code> 将全局禁用 playground 运行功能。默认值为 <code>true</code>。</li>
+</ul>
+<h3 id="outputhtmlcode"><a class="header" href="#outputhtmlcode"><code>[output.html.code]</code></a></h3>
+<p><code>[output.html.code]</code> 表提供代码块的控制选项。</p>
+<pre><code class="language-toml">[output.html.code]
+# 按语言设置前缀字符串（一个或多个字符）
+# 以空白字符+前缀开头的行将被隐藏
+hidelines = { python = "~" }
+</code></pre>
+<ul>
+<li><strong>hidelines:</strong> 定义各语言<a href="../mdbook.html#hiding-code-lines">隐藏代码行</a>方式的表。
+键为语言名称，值为前缀字符串，以该前缀开头的代码行将被隐藏。</li>
+</ul>
+<h3 id="outputhtmlsearch"><a class="header" href="#outputhtmlsearch"><code>[output.html.search]</code></a></h3>
+<p><code>[output.html.search]</code> 表用于控制内置文本[搜索]功能。
+mdBook 必须启用 <code>search</code> 功能（默认开启）编译。</p>
+<pre><code class="language-toml">[output.html.search]
+enable = true            # 启用搜索功能
+limit-results = 30       # 搜索结果数量上限
+teaser-word-count = 30   # 搜索结果预览词数
+use-boolean-and = true   # 要求多个搜索词全部匹配
+boost-title = 2          # 标题匹配结果的排名加权系数
+boost-hierarchy = 1      # 页面名称匹配结果的排名加权系数
+boost-paragraph = 1      # 文本匹配结果的排名加权系数
+expand = true            # 允许部分单词匹配更长术语
+heading-split-level = 3  # 搜索结果链接至标题的层级
+copy-js = true           # 包含搜索功能的 JavaScript 代码
+</code></pre>
+<ul>
+<li><strong>enable（启用）</strong>：启用搜索功能。默认为 <code>true</code>。</li>
+<li><strong>limit-results（结果数量上限）</strong>：搜索结果的最大数量。默认为 <code>30</code>。</li>
+<li><strong>teaser-word-count（摘要词数）</strong>：用于搜索结果摘要的单词数量。默认为 <code>30</code>。</li>
+<li><strong>use-boolean-and（使用布尔与逻辑）</strong>：定义多个搜索词之间的逻辑关系。若为 true，则每个搜索结果必须包含所有搜索词。默认为 <code>false</code>。</li>
+<li><strong>boost-title（标题权重）</strong>：搜索词出现在标题中时，对搜索结果得分的提升系数。默认为 <code>2</code>。</li>
+<li><strong>boost-hierarchy（层级权重）</strong>：搜索词出现在层级结构中时，对搜索结果得分的提升系数。层级结构包含所有父文档及父标题的标题。默认为 <code>1</code>。</li>
+<li><strong>boost-paragraph（段落权重）</strong>：搜索词出现在正文中时，对搜索结果得分的提升系数。默认为 <code>1</code>。</li>
+<li><strong>expand（扩展匹配）</strong>：若为 true，搜索将匹配更长的结果（例如搜索 <code>micro</code> 将匹配 <code>microwave</code>）。默认为 <code>true</code>。</li>
+<li><strong>heading-split-level（标题分割层级）</strong>：搜索结果将链接至包含结果的文档章节。文档按此层级或更低层级的标题分割为章节。默认为 <code>3</code>（例如 <code>### 这是一个三级标题</code>）。</li>
+<li><strong>copy-js（复制 JavaScript 文件）</strong>：将搜索功能所需的 JavaScript 文件复制到输出目录。默认为 <code>true</code>。</li>
+</ul>
+<h4 id="outputhtmlsearchchapter"><a class="header" href="#outputhtmlsearchchapter"><code>[output.html.search.chapter]</code></a></h4>
+<p>[<code>output.html.search.chapter</code>] 表支持按章节或目录修改搜索设置。每个键为章节源文件或目录的路径，值为应用于该路径的设置表。设置会递归合并，更具体的路径优先。</p>
+<pre><code class="language-toml">[output.html.search.chapter]
+# 禁用 `appendix` 目录下所有章节的搜索索引
+"appendix" = { enable = false }
+# 仅为此附录章节启用搜索索引
+"appendix/glossary.md" = { enable = true }
+</code></pre>
+<ul>
+<li><strong>enable（启用）</strong>：为指定章节启用或禁用搜索索引。默认为 <code>true</code>。此设置不会覆盖全局的 <code>output.html.search.enable</code> 配置（必须为 <code>true</code> 才能启用任何搜索功能）。禁用章节索引需谨慎，否则可能导致用户搜索特定术语时期望找到结果却无法找到。仅当索引章节会导致搜索结果质量问题时，才应在特殊情况下使用此设置。</li>
+</ul>
+<h3 id="outputhtmlredirect"><a class="header" href="#outputhtmlredirect"><code>[output.html.redirect]</code></a></h3>
+<p><code>[output.html.redirect]</code> 表用于添加重定向规则，适用于页面移动、重命名或删除时保持旧链接指向新位置。</p>
+<pre><code class="language-toml">[output.html.redirect]
+"/appendices/bibliography.html" = "https://rustc-dev-guide.rust-lang.org/appendix/bibliography.html"
+"/other-installation-methods.html" = "../infra/other-installation-methods.html"
+
+# 支持片段重定向
+"/some-existing-page.html#old-fragment" = "some-existing-page.html#new-fragment"
+
+# 支持已删除页面的片段重定向
+"/old-page.html" = "new-page.html"
+"/old-page.html#old-fragment" = "new-page.html#new-fragment"
+</code></pre>
+<p>该表包含键值对，键表示需要创建重定向文件的位置（基于构建目录的绝对路径，如 <code>/appendices/bibliography.html</code>），值可以是浏览器应跳转至的任何有效 URI（如 <code>https://rust-lang.org/</code>、<code>/overview.html</code> 或 <code>../bibliography.html</code>）。</p>
+<p>此功能将生成自动跳转到指定位置的 HTML 页面。</p>
+<p>指定片段重定向时，页面需使用 JavaScript 跳转到正确位置。此功能适用于重命名或移动章节标题的情况，且支持现有页面和已删除页面的片段重定向。</p>
+<h2 id="markdown-渲染器"><a class="header" href="#markdown-渲染器">Markdown 渲染器</a></h2>
+<p>Markdown 渲染器会先运行预处理器，然后输出处理后的 Markdown。此功能主要用于调试预处理器，尤其适用于……（内容截断）与 <code>mdbook test</code> 命令结合使用，可查看 <code>mdbook</code> 传递给 <code>rustdoc</code> 的 Markdown 内容。</p>
+<p>Markdown 渲染器已内置在 <code>mdbook</code> 中，但默认处于禁用状态。
+通过在 <code>book.toml</code> 中添加如下空表来启用该功能：</p>
+<pre><code class="language-toml">[output.markdown]
+</code></pre>
+<p>目前 Markdown 渲染器没有可配置选项；
+仅支持启用或禁用功能。</p>
+<p>关于如何指定在 Markdown 渲染器之前运行的预处理器，
+请参阅<a href="preprocessors.html">预处理器文档</a>。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../format/configuration/preprocessors.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../format/configuration/environment-variables.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../format/configuration/preprocessors.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../format/configuration/environment-variables.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../../ace-2a3cd908.js"></script>
+        <script src="../../mode-rust-2c9d5c9a.js"></script>
+        <script src="../../editor-16ca416c.js"></script>
+        <script src="../../theme-dawn-4493f9c8.js"></script>
+        <script src="../../theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-9aeb6ddf.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-9576a2db.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

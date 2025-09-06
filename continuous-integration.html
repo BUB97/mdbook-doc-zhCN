@@ -1,0 +1,301 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Continuous Integration - mdBook 中文文档</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Create book from markdown files. Like Gitbook but implemented in Rust">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-3865ffda.css">
+        <link rel="stylesheet" href="css/general-4c35105a.css">
+        <link rel="stylesheet" href="css/chrome-c0e702bf.css">
+        <link rel="stylesheet" href="css/print-ad67d350.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome-799aeb25.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight-56612340.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-e6766d04.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-2434d3ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">mdBook 中文文档</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/tree/master/guide" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/edit/master/guide/src/continuous-integration.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="在持续集成中运行-mdbook"><a class="header" href="#在持续集成中运行-mdbook">在持续集成中运行 <code>mdbook</code></a></h1>
+<p>现有多种服务（如 <a href="https://docs.github.com/en/actions">GitHub Actions</a> 或 <a href="https://docs.gitlab.com/ee/ci/">GitLab CI/CD</a>）可用于自动测试和部署您的图书。</p>
+<p>以下提供了一些通用指南，帮助您配置服务以运行 mdBook。具体配置示例可在[自动化部署]维基页面找到。</p>
+<h2 id="安装-mdbook"><a class="header" href="#安装-mdbook">安装 mdBook</a></h2>
+<p>有多种不同的安装策略可供选择，具体方法取决于您的需求和偏好。</p>
+<h3 id="预编译二进制文件"><a class="header" href="#预编译二进制文件">预编译二进制文件</a></h3>
+<p>最简单的方法是使用 <a href="https://github.com/rust-lang/mdBook/releases">GitHub 发布页</a>提供的预编译二进制文件。一个简单的做法是使用流行的 <code>curl</code> 命令行工具下载可执行文件：</p>
+<pre><code class="language-sh">mkdir bin
+curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.4.52/mdbook-v0.4.52-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
+bin/mdbook build
+</code></pre>
+<p>这种方法的注意事项：</p>
+<ul>
+<li>速度相对较快，且无需处理缓存问题</li>
+<li>不需要安装 Rust 环境</li>
+<li>指定特定 URL 意味着需要手动更新脚本才能获取新版本
+<ul>
+<li>如果您希望锁定特定版本，这反而是个优势</li>
+<li>但部分用户更倾向于自动获取最新发布版本</li>
+</ul>
+</li>
+<li>依赖 GitHub CDN 的可用性</li>
+</ul>
+<h3 id="从源码构建"><a class="header" href="#从源码构建">从源码构建</a></h3>
+<p>从源码构建需要先安装 Rust 环境。部分 CI 服务已预装 Rust，如果您的服务未安装，则需要添加安装步骤。</p>
+<p>安装 Rust 后，可使用 <code>cargo install</code> 构建并安装 mdBook。建议使用语义化版本限定符来获取最新的<strong>非破坏性</strong>版本。例如：</p>
+<pre><code class="language-sh">cargo install mdbook --no-default-features --features search --vers "^0.4" --locked
+</code></pre>
+<p>此命令包含多个推荐选项：</p>
+<ul>
+<li><code>--no-default-features</code> — 禁用某些特性（如 <code>mdbook serve</code> 使用的 HTTP 服务器），这些在 CI 环境中通常不需要，可显著加快构建速度</li>
+<li><code>--features search</code> — 禁用默认特性后，需手动启用所需功能（如内置的[搜索]功能）</li>
+<li><code>--vers "^0.4"</code> — 将安装 <code>0.4</code> 系列的最新版本，避免安装可能破坏构建的版本（如 <code>0.5.0</code>）。若已安装旧版本，Cargo 会自动升级 mdBook</li>
+<li><code>--locked</code> — 使用 mdBook 发布时的依赖版本。不使用此选项时会获取所有依赖的最新版本，虽然可能包含最新修复，但也可能（罕见地）引发构建问题</li>
+</ul>
+<p>由于构建 mdBook 可能较慢，建议研究缓存方案。</p>
+<h2 id="运行测试"><a class="header" href="#运行测试">运行测试</a></h2>
+<p>您可能希望在每次推送更改或创建拉取请求时运行 <a href="cli/test.html"><code>mdbook test</code></a> 测试。这可用于验证书中的 Rust 代码示例。</p>
+<p>此操作需要安装 Rust 环境。部分 CI 服务已预装 Rust，如果未安装则需添加安装步骤。</p>
+<p>除了确保安装合适版本的 Rust 外，只需在图书目录中运行 <code>mdbook test</code> 即可。</p>
+<p>您还可以考虑运行其他类型的测试，例如检查破损链接的 [mdbook-linkcheck]。如果您有自己的样式检查、拼写检查或其他测试，在 CI 中运行它们也是不错的选择。</p>
+<p>[mdbook-linkcheck]: https://github.com/Michael-F-Bryan/mdbook-linkcheck[mdbook-linkcheck]: https://github.com/Michael-F-Bryan/mdbook-linkcheck#continuous-integration</p>
+<h2 id="部署指南"><a class="header" href="#部署指南">部署指南</a></h2>
+<p>您可能希望实现书籍的自动部署。部分用户倾向于在每次推送变更时自动部署，而另一些用户则选择仅在标记特定版本时进行部署。</p>
+<p>同时，您需要掌握将变更推送到网络服务的具体方法。例如，<a href="https://docs.github.com/cn/pages">GitHub Pages</a> 只需将生成内容提交至特定git分支即可；其他服务则可能需要通过SSH等方式连接远程服务器。</p>
+<p>基本流程是：首先运行 <code>mdbook build</code> 命令生成输出内容，然后将位于 <code>book</code> 目录下的文件传输至目标位置。完成后，建议考虑是否需要清除网络服务中的缓存数据。</p>
+<p>如需查看不同服务的具体部署示例，请参阅[自动化部署]维基页面。</p>
+<h3 id="404错误处理"><a class="header" href="#404错误处理">404错误处理</a></h3>
+<p>mdBook会自动生成用于处理失效链接的404页面。默认会在书籍根目录生成名为 <code>404.html</code> 的文件。<a href="https://docs.github.com/cn/pages">GitHub Pages</a> 等服务平台会自动将此页面用于失效链接。对于其他服务平台，建议配置网络服务器使用该页面，以便为读者提供返回书籍主体的导航路径。</p>
+<p>若书籍未部署在域名根目录下，请设置 <a href="format/configuration/renderers.html#html-renderer-options"><code>output.html.site-url</code></a> 参数以确保404页面正常运作。该页面需要知晓书籍部署位置才能正确加载静态资源（如CSS文件）。例如，本指南部署于 <a href="https://rust-lang.github.io/mdBook/">https://rust-lang.github.io/mdBook/</a>，其 <code>site-url</code> 配置如下：</p>
+<pre><code class="language-toml"># book.toml
+[output.html]
+site-url = "/mdBook/"
+</code></pre>
+<p>您可通过在 <code>src/404.md</code> 创建文件来自定义404页面样式。若需使用不同文件名，可通过设置 <a href="format/configuration/renderers.html#html-renderer-options"><code>output.html.input-404</code></a> 参数指定新文件名。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="format/markdown.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="for_developers/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="format/markdown.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="for_developers/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-9aeb6ddf.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-9576a2db.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

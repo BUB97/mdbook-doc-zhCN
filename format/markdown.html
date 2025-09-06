@@ -1,0 +1,393 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Markdown - mdBook 中文文档</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Create book from markdown files. Like Gitbook but implemented in Rust">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-3865ffda.css">
+        <link rel="stylesheet" href="../css/general-4c35105a.css">
+        <link rel="stylesheet" href="../css/chrome-c0e702bf.css">
+        <link rel="stylesheet" href="../css/print-ad67d350.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome-799aeb25.css">
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight-56612340.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-e6766d04.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-2434d3ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">mdBook 中文文档</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/tree/master/guide" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/rust-lang/mdBook/edit/master/guide/src/format/markdown.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="markdown"><a class="header" href="#markdown">Markdown</a></h1>
+<p>mdBook 的<a href="https://github.com/raphlinus/pulldown-cmark">解析器</a>遵循 <a href="https://commonmark.org/">CommonMark</a> 规范，并支持下文所述的部分扩展功能。你可以通过<a href="https://commonmark.org/help/tutorial/">教程</a>快速入门，或<a href="https://spec.commonmark.org/dingus/">实时体验</a> CommonMark。本文档不涉及完整的 Markdown 语法说明，但下文会简要介绍部分基础语法。若需深入学习，请查阅 <a href="https://www.markdownguide.org">Markdown 指南</a>。</p>
+<h2 id="文本与段落"><a class="header" href="#文本与段落">文本与段落</a></h2>
+<p>文本的渲染效果相对可预测：</p>
+<pre><code class="language-markdown">这是一行文本。
+
+这是新的一行。
+</code></pre>
+<p>会呈现为符合预期的效果：</p>
+<p>这是一行文本。</p>
+<p>这是新的一行。</p>
+<h2 id="标题"><a class="header" href="#标题">标题</a></h2>
+<p>标题使用 <code>#</code> 标记符且需独占一行。<code>#</code> 数量越多，标题级别越低：</p>
+<pre><code class="language-markdown">### 三级标题
+
+某些文本。
+
+#### 四级标题
+
+更多文本。
+</code></pre>
+<h3 id="三级标题"><a class="header" href="#三级标题">三级标题</a></h3>
+<p>某些文本。</p>
+<h4 id="四级标题"><a class="header" href="#四级标题">四级标题</a></h4>
+<p>更多文本。</p>
+<h2 id="列表"><a class="header" href="#列表">列表</a></h2>
+<p>列表可分为无序列表和有序列表。有序列表会自动编号：</p>
+<pre><code class="language-markdown">* 牛奶
+* 鸡蛋
+* 黄油
+
+1. 胡萝卜
+1. 芹菜
+1. 小萝卜
+</code></pre>
+<ul>
+<li>牛奶</li>
+<li>鸡蛋</li>
+<li>黄油</li>
+</ul>
+<ol>
+<li>胡萝卜</li>
+<li>芹菜</li>
+<li>小萝卜</li>
+</ol>
+<h2 id="链接"><a class="header" href="#链接">链接</a></h2>
+<p>添加 URL 或本地文件链接非常简单：</p>
+<pre><code class="language-markdown">使用 [mdBook](https://github.com/rust-lang/mdBook)。
+
+阅读 [mdBook](mdbook.md) 的相关介绍。
+
+现在使用一个[非行内式的 mdBook 链接]，与上文不同。
+
+直接显示网址：&lt;https://www.rust-lang.org&gt;。
+
+[非行内式的 mdBook 链接]: https://github.com/rust-lang/mdBook
+</code></pre>
+<p>使用 <a href="https://github.com/rust-lang/mdBook">mdBook</a>。</p>
+<p>阅读 <a href="mdbook.html">mdBook</a> 的相关介绍。</p>
+<p>现在使用一个<a href="https://github.com/rust-lang/mdBook">非行内式的 mdBook 链接</a>，与上文不同。</p>
+<p>直接显示网址：<a href="https://www.rust-lang.org">https://www.rust-lang.org</a>。</p>
+<hr />
+<p>以 <code>.md</code> 结尾的相对链接会自动转换为 <code>.html</code> 扩展名。建议尽可能使用 <code>.md</code> 格式的链接，这在 mdBook 之外查看 Markdown 文件时非常实用（例如 GitHub 或 GitLab 等会自动渲染 Markdown 的平台）。</p>
+<p>指向 <code>README.md</code> 的链接会被转换为 <code>index.html</code>。这是因为 GitHub 等服务会自动渲染 README 文件，而网页服务器通常要求根文件名为 <code>index.html</code>。</p>
+<p>可通过 <code>#</code> 锚点链接到特定标题。例如 <code>mdbook.md#text-and-paragraphs</code> 会跳转至上文<a href="#%E6%96%87%E6%9C%AC%E4%B8%8E%E6%AE%B5%E8%90%BD">文本与段落</a>章节。标题 ID 由转换生成（如转为小写并将空格替换为连字符）。点击任意标题后观察浏览器地址栏即可看到锚点形态。</p>
+<h2 id="图像"><a class="header" href="#图像">图像</a></h2>
+<p>插入图像的方式与上文<em>链接</em>章节类似。以下 Markdown 代码引用了与本文件同级目录 <code>images</code> 文件夹中的 Rust 徽标 SVG 图像：</p>
+<pre><code class="language-markdown">![Rust 徽标](images/rust-logo-blk.svg)
+</code></pre>
+<p>通过 mdBook 构建后会生成如下 HTML：</p>
+<pre><code class="language-html">&lt;p&gt;&lt;img src="images/rust-logo-blk.svg" alt="Rust 徽标" /&gt;&lt;/p&gt;
+</code></pre>
+<p>最终会显示如下图像：</p>
+<p><img src="images/rust-logo-blk.svg" alt="Rust 徽标" /></p>
+<h2 id="扩展功能"><a class="header" href="#扩展功能">扩展功能</a></h2>
+<p>mdBook 在标准 CommonMark 规范基础上提供了多项扩展功能。</p>
+<h3 id="删除线"><a class="header" href="#删除线">删除线</a></h3>
+<p>用一到两个波浪号包裹文本可实现删除线效果：</p>
+<pre><code class="language-text">这是~~带删除线的文本~~示例。
+</code></pre>
+<p>该示例会渲染为：</p>
+<blockquote>
+<p>这是<del>带删除线的文本</del>示例。</p>
+</blockquote>
+<p>此功能遵循 <a href="https://github.github.com/gfm/#strikethrough-extension-%E9%81%B5%E5%BE%AA%E6%A0%87%E7%AD%BE%E7%9A%84%E7%A4%BA%E4%BE%8B%EF%BC%9A">GitHub 删除线扩展规范</a>。</p>
+<h3 id="脚注"><a class="header" href="#脚注">脚注</a></h3>
+<p>脚注会生成带数字编号的小链接，点击后可跳转至文末的注释内容。脚注标签的写法类似于链接引用，但需在开头添加脱字符。脚注文本则采用链接引用定义的形式书写…</p>
+<pre><code class="language-text">这是一个脚注示例[^note]。
+
+[^note]: 这是脚注的内容文本，将显示在页面底部。
+</code></pre>
+<p>该示例将呈现为：</p>
+<blockquote>
+<p>这是一个脚注示例<sup class="footnote-reference" id="fr-note-1"><a href="#footnote-note">1</a></sup>。</p>
+</blockquote>
+<p>脚注会根据编写的先后顺序自动编号。</p>
+<h3 id="表格"><a class="header" href="#表格">表格</a></h3>
+<p>可使用竖线和破折号绘制表格的行列结构，系统会自动转换为对应形态的HTML表格。示例：</p>
+<pre><code class="language-text">| 表头1 | 表头2 |
+|---------|---------|
+| abc     | def     |
+</code></pre>
+<p>该示例将呈现为：</p>
+<div class="table-wrapper"><table><thead><tr><th>表头1</th><th>表头2</th></tr></thead><tbody>
+<tr><td>abc</td><td>def</td></tr>
+</tbody></table>
+</div>
+<p>具体支持语法详见 <a href="https://github.github.com/gfm/#tables-extension-">GitHub表格扩展</a> 规范。</p>
+<h3 id="任务列表"><a class="header" href="#任务列表">任务列表</a></h3>
+<p>任务列表可呈现为已完成项目的勾选清单。示例：</p>
+<pre><code class="language-md">- [x] 已完成任务
+- [ ] 未完成任务
+</code></pre>
+<p>将呈现为：</p>
+<blockquote>
+<ul>
+<li><input disabled="" type="checkbox" checked=""/>
+已完成任务</li>
+<li><input disabled="" type="checkbox"/>
+未完成任务</li>
+</ul>
+</blockquote>
+<p>更多细节请参阅 [任务列表扩展] 规范。</p>
+<h3 id="智能标点"><a class="header" href="#智能标点">智能标点</a></h3>
+<p>部分ASCII标点序列会自动转换为特殊Unicode字符：</p>
+<div class="table-wrapper"><table><thead><tr><th>ASCII序列</th><th>Unicode字符</th></tr></thead><tbody>
+<tr><td><code>--</code></td><td>–</td></tr>
+<tr><td><code>---</code></td><td>—</td></tr>
+<tr><td><code>...</code></td><td>…</td></tr>
+<tr><td><code>"</code></td><td>根据语境转换为“或”</td></tr>
+<tr><td><code>'</code></td><td>根据语境转换为‘或’</td></tr>
+</tbody></table>
+</div>
+<p>无需再手动输入这些Unicode字符！</p>
+<p>此功能默认关闭。
+启用方法请参见 <a href="configuration/renderers.html#html-renderer-options"><code>output.html.smart-punctuation</code></a> 配置选项。</p>
+<h3 id="标题属性"><a class="header" href="#标题属性">标题属性</a></h3>
+<p>标题可设置自定义HTML ID和类名。这样既能在修改标题文本时保持ID不变，也能为标题添加多个类。</p>
+<p>示例：</p>
+<pre><code class="language-md"># 示例标题 { #first .class1 .class2 }
+</code></pre>
+<p>这将为一级标题设置内容为“示例标题“，ID为“first“，并添加class1和class2两个类。注意属性之间需用空格分隔。</p>
+<p>更多信息请参阅 <a href="https://github.com/raphlinus/pulldown-cmark/blob/master/pulldown-cmark/specs/heading_attrs.txt">标题属性规范页面</a>。</p>
+<hr>
+<ol class="footnote-definition"><li id="footnote-note">
+<p>这是脚注的内容文本，将显示在页面底部。 <a href="#fr-note-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../format/mdbook.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../continuous-integration.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../format/mdbook.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../continuous-integration.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="../ace-2a3cd908.js"></script>
+        <script src="../mode-rust-2c9d5c9a.js"></script>
+        <script src="../editor-16ca416c.js"></script>
+        <script src="../theme-dawn-4493f9c8.js"></script>
+        <script src="../theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-9aeb6ddf.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-9576a2db.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
